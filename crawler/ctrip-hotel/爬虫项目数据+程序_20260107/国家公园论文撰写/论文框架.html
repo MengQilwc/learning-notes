@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国家公园毗邻区国际政策对比与中国路径</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #F9F7F2; /* Warm off-white */
+            color: #2D3748;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Noto Serif SC', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .active-tab {
+            border-bottom: 3px solid #C05621; /* Burnt Orange */
+            color: #2D3748;
+            font-weight: 700;
+        }
+        .inactive-tab {
+            color: #718096;
+            border-bottom: 3px solid transparent;
+        }
+        .inactive-tab:hover {
+            color: #C05621;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #E2E8F0;
+            z-index: 0;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals & Earth Tones (Background: #F9F7F2, Primary: #2D3748, Accent: #C05621 (Clay), Secondary: #4A5568) -->
+    <!-- Application Structure Plan:
+         1. Hero Section: Sets the context (Island Effect vs. Connectedness) and Research Goal.
+         2. International Paradigms (Interactive Dashboard): A tabbed interface comparing US, UK, and France. Includes a Radar Chart to visually compare qualitative attributes (Boundary Hardness, Planning Control, etc.) defined in the report.
+         3. Evolution Logic (Timeline): A vertical flow showing the shift from "Internal Protection" to "External Collaboration", highlighting the "Why" behind legal changes.
+         4. Synthesis & Recommendations (China's Path): Interactive cards proposing the 3-pronged strategy (Legal, Mechanism, Spatial) derived from the international study.
+         5. Why this structure? It moves from abstract problem -> concrete examples -> historical trend -> actionable solution, mirroring the cognitive flow of understanding a policy recommendation.
+    -->
+    <!-- Visualization & Content Choices:
+         1. Radar Chart (Chart.js): Goal: Compare. Shows how the 3 countries differ on 5 key policy dimensions (derived from text). Justification: Radar charts are excellent for comparing multi-variate profiles.
+         2. Tabbed Comparison Cards: Goal: Inform. Allows users to focus on one country's specific legal evolution and mechanism without overwhelming text.
+         3. Comparison Table: Goal: Organize. A clean summary of the "Comparative Analysis" section.
+         4. Interaction: Click to filter countries, hover to see details.
+         5. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="antialiased">
+
+    <!-- Navigation / Header -->
+    <nav class="w-full bg-[#EBE5D9] py-4 px-6 fixed top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800 tracking-wide">边界的治理</div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                <a href="#context" class="hover:text-[#C05621] transition">研究背景</a>
+                <a href="#paradigms" class="hover:text-[#C05621] transition">国际范式</a>
+                <a href="#evolution" class="hover:text-[#C05621] transition">演变逻辑</a>
+                <a href="#china-path" class="hover:text-[#C05621] transition">中国路径</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Context -->
+    <section id="context" class="pt-24 pb-12 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">国家公园毗邻区国际政策对比研究</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                从“对抗性硬边界”向“利益联网”的转型。探究如何通过法律与契约，解决自然保护地“孤岛化”问题，为中国国家公园体制建设提供路径参考。
+            </p>
+        </div>
+
+        <!-- Problem Definition Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-8 rounded-xl card-shadow border-t-4 border-gray-400">
+                <h3 class="text-2xl font-bold mb-3">⚠️ 现实困境：孤岛效应</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    中国自然保护地长期面临“园-地”矛盾。由于人口密度大、原住民生计依赖自然资源，简单的物理围网导致了生态保护与社区发展的对立。
+                </p>
+                <div class="bg-gray-50 p-4 rounded text-sm text-gray-500">
+                    <strong>核心痛点：</strong> 行政壁垒（九龙治水）、利益机制缺失、周边社区贫困。
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-xl card-shadow border-t-4 border-[#C05621]">
+                <h3 class="text-2xl font-bold mb-3">🎯 研究目标：边界治理</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    本研究通过对比<b>英、法、美</b>三国的毗邻区（Gateway Areas）治理逻辑，提炼从“硬边界”到“软治理”的国际经验。
+                </p>
+                <div class="bg-orange-50 p-4 rounded text-sm text-gray-500">
+                    <strong>关键术语：</strong> 门户社区 (Gateway Community)、加盟区 (Aire d'adhésion)、景观背景 (Setting)。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Paradigms: Interactive Dashboard -->
+    <section id="paradigms" class="py-12 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">三种典型的毗邻区治理范式</h2>
+                <p class="text-gray-600">
+                    点击下方标签，切换查看美国、英国、法国在边界性质、治理工具及核心逻辑上的差异。雷达图展示了各国政策维度的定性评估。
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- Left Column: Controls & Text -->
+                <div class="w-full lg:w-1/2">
+                    <!-- Tabs -->
+                    <div class="flex border-b border-gray-200 mb-6">
+                        <button onclick="switchCountry('usa')" id="tab-usa" class="active-tab w-1/3 py-4 text-center transition-all duration-300">
+                            🇺🇸 美国模式<br><span class="text-xs font-normal">市场驱动</span>
+                        </button>
+                        <button onclick="switchCountry('uk')" id="tab-uk" class="inactive-tab w-1/3 py-4 text-center transition-all duration-300">
+                            🇬🇧 英国模式<br><span class="text-xs font-normal">规划管控</span>
+                        </button>
+                        <button onclick="switchCountry('fra')" id="tab-fra" class="inactive-tab w-1/3 py-4 text-center transition-all duration-300">
+                            🇫🇷 法国模式<br><span class="text-xs font-normal">契约共治</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Content Area -->
+                    <div id="country-content" class="bg-[#F9F7F2] p-6 rounded-xl border border-gray-100 min-h-[300px]">
+                        <!-- JS will populate this -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Visualization -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <div class="bg-white p-4 rounded-xl card-shadow border border-gray-100">
+                        <h4 class="text-center text-sm text-gray-500 mb-4">治理维度对比分析图 (基于政策定性分析)</h4>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 grid grid-cols-2 gap-2 text-xs text-gray-500">
+                        <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span> 美国：强硬边界，高市场化</div>
+                        <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-500 mr-2"></span> 英国：强规划权，景观整体</div>
+                        <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-2"></span> 法国：高社区参与，契约机制</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="mt-16 overflow-x-auto">
+                <h3 class="text-xl font-bold mb-6 border-l-4 border-[#C05621] pl-3">核心维度横向对比</h3>
+                <table class="w-full text-left border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+                            <th class="p-4 border-b">比较维度</th>
+                            <th class="p-4 border-b text-blue-800">美国 (USA)</th>
+                            <th class="p-4 border-b text-red-800">英国 (UK)</th>
+                            <th class="p-4 border-b text-green-800">法国 (FRA)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-gray-200">
+                        <tr>
+                            <td class="p-4 font-semibold text-gray-900">边界性质</td>
+                            <td class="p-4"><b>硬边界</b><br>联邦土地 vs 私有土地</td>
+                            <td class="p-4"><b>渗透边界</b><br>景观连续，视觉管控</td>
+                            <td class="p-4"><b>契约边界</b><br>基于是否签署宪章动态变化</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-gray-900">核心定义</td>
+                            <td class="p-4">门户社区 (Gateway Community)</td>
+                            <td class="p-4">景观背景 (Setting)</td>
+                            <td class="p-4">加盟区 (Aire d'adhésion)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-gray-900">治理工具</td>
+                            <td class="p-4">外部合作项目、NEPA评价</td>
+                            <td class="p-4">规划许可、法定“促进义务”</td>
+                            <td class="p-4">《宪章》、品牌授权</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-semibold text-gray-900">逻辑核心</td>
+                            <td class="p-4"><b>服务分离</b>：园内保护，园外消费</td>
+                            <td class="p-4"><b>整体管控</b>：园内园外统筹审批</td>
+                            <td class="p-4"><b>利益交换</b>：品牌换取保护承诺</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evolution Logic: Timeline -->
+    <section id="evolution" class="py-16 px-6 bg-[#F3F0EB]">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">从“对抗”到“协同”：政策演变逻辑</h2>
+
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Timeline Item 1: UK -->
+                <div class="relative z-10 mb-12 flex flex-col md:flex-row items-center">
+                    <div class="flex-1 p-6 bg-white rounded-lg shadow-md text-right md:pr-10">
+                        <h4 class="text-lg font-bold text-red-700">英国：法律力度的“硬化”</h4>
+                        <p class="text-sm text-gray-500 mb-2">1995年《环境法》 ➔ 2023年《升级与再生法案》</p>
+                        <p class="text-gray-700">
+                            从软性的“关照义务 (Have Regard)”升级为硬性的<b>“主动促进义务 (Seek to Further)”</b>。
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center border-4 border-white shadow mx-4 my-4 md:my-0">
+                        <span class="text-xl">🇬🇧</span>
+                    </div>
+                    <div class="flex-1 md:pl-10">
+                        <div class="text-sm text-gray-500 bg-red-50 p-3 rounded">
+                            <b>演变动力：</b> 旧法过于软弱，导致毗邻区大型基建（如风电）在“已关照但需建设”名义下获批，破坏整体景观。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: France -->
+                <div class="relative z-10 mb-12 flex flex-col md:flex-row items-center">
+                    <div class="flex-1 md:pr-10 md:text-right">
+                         <div class="text-sm text-gray-500 bg-green-50 p-3 rounded">
+                            <b>演变动力：</b> 早期强制划定“外围区”引发社区暴力反抗，为了化解矛盾，转向“去强制化”的契约模式。
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center border-4 border-white shadow mx-4 my-4 md:my-0">
+                        <span class="text-xl">🇫🇷</span>
+                    </div>
+                    <div class="flex-1 p-6 bg-white rounded-lg shadow-md text-left md:pl-10">
+                         <h4 class="text-lg font-bold text-green-700">法国：治理手段的“柔化”</h4>
+                        <p class="text-sm text-gray-500 mb-2">1960年法案 ➔ 2006年改革法案</p>
+                        <p class="text-gray-700">
+                            从中央强制划定的“外围区”转变为社区自愿加入的<b>“加盟区”</b>，引入《宪章》机制。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: USA -->
+                <div class="relative z-10 mb-1 flex flex-col md:flex-row items-center">
+                    <div class="flex-1 p-6 bg-white rounded-lg shadow-md text-right md:pr-10">
+                        <h4 class="text-lg font-bold text-blue-700">美国：科学话语权的“强化”</h4>
+                        <p class="text-sm text-gray-500 mb-2">1916年组织法 ➔ 1978年红杉修正案</p>
+                        <p class="text-gray-700">
+                            虽然无园外管辖权，但通过法律赋予NPS在外部开发中的<b>法定咨询地位</b>。
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center border-4 border-white shadow mx-4 my-4 md:my-0">
+                        <span class="text-xl">🇺🇸</span>
+                    </div>
+                    <div class="flex-1 md:pl-10">
+                        <div class="text-sm text-gray-500 bg-blue-50 p-3 rounded">
+                            <b>演变动力：</b> 发现外部开发（如伐木、污染）直接威胁内部生态，单纯的“孤岛保护”失效。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Implications for China -->
+    <section id="china-path" class="py-16 px-6 max-w-7xl mx-auto">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">中国特色的毗邻区治理策略</h2>
+            <p class="text-gray-600">
+                基于“生态文明”体制，融合国际经验，利用土地公有制优势，构建“园-地-社”利益共同体。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Strategy 1: Legal -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                <div class="h-2 bg-red-500"></div>
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">法律层面</h3>
+                        <span class="text-2xl">⚖️</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-red-600 uppercase mb-2">确立“主动促进”义务</h4>
+                    <p class="text-gray-600 text-sm mb-4 min-h-[80px]">
+                        借鉴英国，在《国家公园法》中明确毗邻区政府在国土空间规划中对生态目标的<b>“促进义务”</b>，而非仅是消极配合。
+                    </p>
+                    <div class="bg-gray-50 p-3 rounded text-xs text-gray-500">
+                        <strong>落地：</strong> 设立国家公园外围协调区，重大项目需经“景观影响评价”。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy 2: Mechanism -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                <div class="h-2 bg-green-500"></div>
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">机制层面</h3>
+                        <span class="text-2xl">🤝</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-green-600 uppercase mb-2">推行“生态契约”</h4>
+                    <p class="text-gray-600 text-sm mb-4 min-h-[80px]">
+                        借鉴法国，建立“国家公园友好社区”认证。特许经营权优先授予签署公约的村集体，实现<b>“保护换发展”</b>。
+                    </p>
+                    <div class="bg-gray-50 p-3 rounded text-xs text-gray-500">
+                        <strong>落地：</strong> 官方品牌授权农产品，提升附加值，代替单纯财政输血。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy 3: Spatial -->
+            <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                <div class="h-2 bg-blue-500"></div>
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">空间层面</h3>
+                        <span class="text-2xl">🏘️</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-blue-600 uppercase mb-2">规划“入口社区”</h4>
+                    <p class="text-gray-600 text-sm mb-4 min-h-[80px]">
+                        借鉴美国，严格控制核心区建设。大型服务设施（酒店、餐饮）外移至一般控制区外的<b>入口社区</b>。
+                    </p>
+                    <div class="bg-gray-50 p-3 rounded text-xs text-gray-500">
+                        <strong>落地：</strong> 通过地役权管控风貌，承接旅游消费，带动地价。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-8 px-6 text-center text-sm">
+        <div class="max-w-7xl mx-auto">
+            <p>基于《国家公园毗邻区国际政策对比研究与中国路径》学术框架生成</p>
+            <p class="mt-2">关键词：国家公园 · 毗邻区 · 门户社区 · 政策对比</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Store for Country Details
+        const countryData = {
+            usa: {
+                title: "美国：市场驱动下的服务分离",
+                color: "text-blue-800",
+                features: [
+                    "<b>核心特征：</b> 联邦土地与私有土地权属分明，形成“硬边界”。",
+                    "<b>服务剥离：</b> 公园内部保持荒野，住宿餐饮剥离至“门户社区”（如West Yellowstone）。",
+                    "<b>局限性：</b> 面临“生态绅士化”风险，房价上涨挤出原住民；NPS缺乏园外法定管辖权。"
+                ],
+                tag: "硬边界 · 市场化 · 咨询权"
+            },
+            uk: {
+                title: "英国：规划管控下的共生景观",
+                color: "text-red-800",
+                features: [
+                    "<b>核心特征：</b> “园在城中”，强调文化景观的连续性与社区共存。",
+                    "<b>规划许可：</b> 即使在边界外，影响景观背景（Setting）的建设也受严格审查。",
+                    "<b>法律亮点：</b> 2023年法案将责任升级为“主动促进”，极大增强了保护力度。"
+                ],
+                tag: "软边界 · 强规划 · 主动促进"
+            },
+            fra: {
+                title: "法国：契约精神下的生态团结",
+                color: "text-green-800",
+                features: [
+                    "<b>核心特征：</b> 核心区（保护）与加盟区（发展）构成的同心圆结构。",
+                    "<b>生态团结：</b> 2006年改革法理，强调自然与社会相互依存。",
+                    "<b>宪章机制：</b> 市镇自愿签署，遵守环保标准换取国家公园品牌授权（Labeling）。"
+                ],
+                tag: "契约边界 · 自愿加盟 · 品牌交换"
+            }
+        };
+
+        // Render Initial Country Content
+        function renderCountryContent(key) {
+            const data = countryData[key];
+            const container = document.getElementById('country-content');
+
+            container.innerHTML = `
+                <h3 class="text-xl font-bold ${data.color} mb-2">${data.title}</h3>
+                <div class="inline-block px-2 py-1 bg-white rounded border border-gray-200 text-xs text-gray-500 mb-4">${data.tag}</div>
+                <ul class="space-y-3 text-gray-700 text-sm leading-relaxed">
+                    ${data.features.map(f => `<li class="flex items-start"><span class="mr-2 mt-1 text-gray-400">●</span><span>${f}</span></li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // Tab Switching Logic
+        function switchCountry(key) {
+            // Update Visual Tabs
+            ['usa', 'uk', 'fra'].forEach(k => {
+                const btn = document.getElementById(`tab-${k}`);
+                if (k === key) {
+                    btn.className = "active-tab w-1/3 py-4 text-center transition-all duration-300 bg-white rounded-t-lg";
+                } else {
+                    btn.className = "inactive-tab w-1/3 py-4 text-center transition-all duration-300";
+                }
+            });
+
+            // Update Content
+            renderCountryContent(key);
+
+            // Update Chart Dataset Highlighting
+            updateChartHighlight(key);
+        }
+
+        // Chart.js Configuration
+        let radarChart;
+
+        function initChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+
+            const data = {
+                labels: [
+                    '边界硬度 (Boundary Hardness)',
+                    '规划管控力 (Planning Control)',
+                    '社区参与度 (Community)',
+                    '市场依赖度 (Market)',
+                    '法律强制力 (Legal Force)'
+                ],
+                datasets: [
+                    {
+                        label: '美国 (USA)',
+                        data: [90, 30, 50, 95, 40], // Conceptual scores based on report text
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgb(59, 130, 246)',
+                        pointBackgroundColor: 'rgb(59, 130, 246)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(59, 130, 246)'
+                    },
+                    {
+                        label: '英国 (UK)',
+                        data: [20, 95, 60, 40, 90], // High planning control, soft boundary
+                        fill: true,
+                        backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                        borderColor: 'rgb(239, 68, 68)',
+                        pointBackgroundColor: 'rgb(239, 68, 68)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(239, 68, 68)'
+                    },
+                    {
+                        label: '法国 (FRA)',
+                        data: [30, 60, 95, 60, 50], // High community/contract, medium force
+                        fill: true,
+                        backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                        borderColor: 'rgb(34, 197, 94)',
+                        pointBackgroundColor: 'rgb(34, 197, 94)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(34, 197, 94)'
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { borderWidth: 2 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 10 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.raw + '% (概念强度)';
+                                }
+                            }
+                        }
+                    }
+                },
+            };
+
+            radarChart = new Chart(ctx, config);
+        }
+
+        // Highlight specific dataset in Chart based on active tab
+        function updateChartHighlight(key) {
+            if (!radarChart) return;
+
+            const indexMap = { 'usa': 0, 'uk': 1, 'fra': 2 };
+            const activeIndex = indexMap[key];
+
+            radarChart.data.datasets.forEach((dataset, i) => {
+                if (i === activeIndex) {
+                    dataset.backgroundColor = dataset.borderColor.replace(')', ', 0.4)').replace('rgb', 'rgba');
+                    dataset.borderWidth = 3;
+                } else {
+                    dataset.backgroundColor = 'rgba(200, 200, 200, 0.05)';
+                    dataset.borderColor = 'rgba(200, 200, 200, 0.5)';
+                    dataset.borderWidth = 1;
+                }
+            });
+            radarChart.update();
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            switchCountry('usa'); // Default view
+        });
+
+    </script>
+</body>
+</html>

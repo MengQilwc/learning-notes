@@ -1,0 +1,41 @@
+# ===== macOS / IDE =====
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# ===== Node =====
+node_modules/
+.next/
+dist/
+
+# ===== 日志 / 缓存 =====
+*.log
+logs/
+
+# ===== 浏览器自动化产物(爬虫) =====
+*Chrome_Profile*/
+*Chrome_UserData*/
+*_Profile/
+
+# ===== 机密 / 凭据(绝不入库!) =====
+.env
+.env.*
+auth.json
+cookies*.json
+storage_state*.json
+*.pem
+*.key
+secrets.*

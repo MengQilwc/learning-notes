@@ -1,0 +1,12 @@
+{
+  "initial_cash": 100000,
+  "final_value": 109867.36146217695,
+  "total_return": 0.09867361462176952,
+  "annual_return": 0.02370963214040689,
+  "volatility": 0.016410305469172954,
+  "sharpe_ratio": 1.3472373251630594,
+  "max_drawdown": 1.83868893464424,
+  "win_rate": 0.12845849802371542,
+  "total_trades": 16,
+  "profitable_trades": 10
+}

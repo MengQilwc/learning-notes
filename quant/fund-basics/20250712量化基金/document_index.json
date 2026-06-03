@@ -1,0 +1,44 @@
+{
+  "project_name": "量化基金策略系统",
+  "version": "2.0",
+  "created_date": "2025-12-14T00:20:06.500132",
+  "documents": [
+    {
+      "filename": "需求文档.md",
+      "title": "项目需求规格说明书",
+      "description": "详细的功能需求、非功能需求和技术需求",
+      "type": "requirement",
+      "size_kb": 0
+    },
+    {
+      "filename": "技术文档.md",
+      "title": "系统架构和技术实现文档",
+      "description": "系统架构设计、核心算法、API接口等技术细节",
+      "type": "technical",
+      "size_kb": 0
+    },
+    {
+      "filename": "任务分解.md",
+      "title": "项目任务分解和进度规划",
+      "description": "详细的任务分解、时间安排和项目管理",
+      "type": "management",
+      "size_kb": 0
+    },
+    {
+      "filename": "advanced_strategy.py",
+      "title": "高级量化策略实现",
+      "description": "包含多因子策略、风险管理、回测分析的完整代码",
+      "type": "code",
+      "size_kb": 0
+    },
+    {
+      "filename": "实战.py",
+      "title": "基础策略实现",
+      "description": "简单的移动平均线交叉策略",
+      "type": "code",
+      "size_kb": 0
+    }
+  ],
+  "total_files": 5,
+  "estimated_read_time_minutes": 45
+}

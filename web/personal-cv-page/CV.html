@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廖炜铖 (Weicheng Liao) - 数据中心架构师</title>
+    <style>
+        /* Read.cv 极简风格 CSS */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-muted: #737373;
+            --border-color: #eaeaea;
+            --accent-bg: #f5f5f5;
+            --link-color: #111111;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        /* 头部信息 */
+        header {
+            margin-bottom: 48px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.02em;
+        }
+        .title {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin: 0 0 16px 0;
+        }
+        .contact-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-right: 16px;
+            transition: color 0.2s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .contact-links a:hover {
+            color: var(--text-main);
+            border-bottom: 1px solid var(--text-main);
+        }
+
+        /* 核心优势 / 简介 */
+        .summary {
+            font-size: 16px;
+            margin-bottom: 48px;
+            color: var(--text-main);
+        }
+        .summary p {
+            margin-bottom: 12px;
+        }
+
+        /* 通用区块 */
+        section {
+            margin-bottom: 48px;
+        }
+        h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        /* 列表项结构 (工作、项目、教育) */
+        .item {
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 600px) {
+            .item {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+        }
+        .item-main {
+            flex: 1;
+            padding-right: 24px;
+        }
+        .item-title {
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+        .item-subtitle {
+            color: var(--text-muted);
+            margin: 0 0 12px 0;
+            font-size: 14px;
+        }
+        .item-date {
+            color: var(--text-muted);
+            font-size: 14px;
+            white-space: nowrap;
+            margin-bottom: 8px;
+        }
+        @media (min-width: 600px) {
+            .item-date {
+                margin-bottom: 0;
+                text-align: right;
+            }
+        }
+        .item-details {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--text-main);
+        }
+        .item-details li {
+            margin-bottom: 8px;
+        }
+
+        /* 技能标签 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-tag {
+            background-color: var(--accent-bg);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>廖炜铖 (Weicheng Liao)</h1>
+        <p class="title">数据中心架构师 / 热设计工程师 @ 华为云</p>
+        <div class="contact-links">
+            <a href="mailto:liaoweicheng24@gmail.com">liaoweicheng24@gmail.com</a>
+            <span>135-9930-2676</span>
+            </div>
+    </header>
+
+    <section>
+        <div class="summary">
+            <p><strong>清华大学动力工程硕士</strong>，深耕数据中心（IDC）全链架构与节能技术，拥有 <strong>2 年华为云全生命周期工程实操经验</strong>。擅长将机器学习算法与传统液冷/暖通架构深度融合，并主导实现 <strong>PUE 1.1</strong> 的行业极致能效方案落地。</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Work Experience</h2>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">华为技术有限公司</h3>
+                <p class="item-subtitle">数据中心架构师 / 热设计工程师</p>
+                <ul class="item-details">
+                    <li><strong>极致能效运营：</strong>负责数据中心 PUE 及电力容量全生命周期管理，通过构建冷却系统调优模型并利用 AutoML 技术实现 IT 功率与制冷系统协同，制定 L1/L2 级联动控制策略并优化液冷 CDU 与风冷 EHU 参数，支撑液冷 <strong>PUE 1.1</strong> 的极致能效方案成功落地。</li>
+                    <li><strong>架构设计：</strong>核心参与华为 A3/A5 及 3D 数据中心暖通架构设计，负责双冷源空调方案评估、设备选型布局及 6sigma 制冷仿真验证，支撑 3D 数据中心实现 <strong>CAPEX 降低 20%</strong> 及年均 PUE 1.15。</li>
+                    <li><strong>数字化运维：</strong>主导锂电池、液冷设备及工质液数字化运营体系，依托平台报表实现运维风险自动冒泡及可视化闭环，开发异常检测模型实现设备故障离群告警与主动预警。</li>
+                    <li><strong>自动化提效：</strong>开发锂电应急及巡检机器人实现热失控 5 分钟内自动化处置，引入光模块清洁机器人等显著提升 DCO 效率并降低 10% 人力成本。</li>
+                </ul>
+            </div>
+            <div class="item-date">2024.07 - 至今</div>
+        </div>
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">中国工业互联网研究院</h3>
+                <p class="item-subtitle">信息技术研究员（实习）</p>
+                <ul class="item-details">
+                    <li>负责能源领域安全生产制度调研，参与搭建能源行业互联网平台并引入 100+ 公司；使用“区块链+标识解析”搭建民爆行业安全生产信息监管方案。</li>
+                </ul>
+            </div>
+            <div class="item-date">2020.10 - 2021.01</div>
+        </div>
+
+    </section>
+
+    <section>
+        <h2>Research & Projects</h2>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">数据中心温升矩阵法 CFD 快速仿真</h3>
+                <p class="item-subtitle">清华-华为 联合研发项目</p>
+                <ul class="item-details">
+                    <li>针对数据中心温度模拟预测速度慢问题，使用温升矩阵法进行温度场预测，速度提升超过 100 倍。</li>
+                    <li>结合 6sigma 模拟计算数据中心温度场数据，通过机器学习方法对温度场数据训练及预测，预测误差小于 1%。（研究成果已应用于华为预测软件模块，一作发表会议论文1篇）</li>
+                </ul>
+            </div>
+            <div class="item-date">2021.09 - 2022.09</div>
+        </div>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">数据中心高温冷冻水课题研究</h3>
+                <p class="item-subtitle">清华-中国移动 联合研发项目 (项目金额: 200万)</p>
+                <ul class="item-details">
+                    <li>独立完成课题研究，通过系统模拟仿真和实验结合提出高温冷冻水解决方案，降低能耗超过 10%。在移动数据中心试点应用。</li>
+                </ul>
+            </div>
+            <div class="item-date">2022.09 - 2023.09</div>
+        </div>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">学术发表 (Publications)</h3>
+                <ul class="item-details" style="list-style-type: none; padding-left: 0;">
+                    <li>📄 <strong>Exp. Investig. on Boiler System with Flue Gas Dehumidification</strong>, <em>Appl. Energy</em> (一作, IF: 11.45).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">清华大学 (Tsinghua University)</h3>
+                <p class="item-subtitle">动力工程及工程热物理 - 硕士 (国家奖学金)</p>
+            </div>
+            <div class="item-date">2021.09 - 2024.06</div>
+        </div>
+
+        <div class="item">
+            <div class="item-main">
+                <h3 class="item-title">华北电力大学</h3>
+                <p class="item-subtitle">能源与动力工程 - 学士 (保研排名: 1/194, 北京市优秀毕业生)</p>
+            </div>
+            <div class="item-date">2017.09 - 2021.06</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">Matlab</div>
+            <div class="skill-tag">C语言</div>
+            <div class="skill-tag">Ansys Fluent</div>
+            <div class="skill-tag">6sigma</div>
+            <div class="skill-tag">Solidworks</div>
+            <div class="skill-tag">AutoML / 机器学习</div>
+            <div class="skill-tag">AI-Assisted Development</div>
+        </div>
+    </section>
+
+    <footer style="margin-top: 60px; text-align: center; color: var(--text-muted); font-size: 13px;">
+        <p>© 2024 Weicheng Liao. Designed with minimalism.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

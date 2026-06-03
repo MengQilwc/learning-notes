@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>极简 AI 聊天室</title>
+    <style>
+        /* 简单的样式装修 */
+        body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .chat-box { border: 1px solid #ddd; padding: 20px; height: 300px; overflow-y: scroll; background: #f9f9f9; margin-bottom: 20px;}
+        .message { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .user { background-color: #e3f2fd; text-align: right; }
+        .ai { background-color: #fff; border: 1px solid #eee; }
+        input { width: 70%; padding: 10px; }
+        button { width: 20%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer;}
+    </style>
+</head>
+<body>
+
+    <h2>🤖 我的 AI 助手</h2>
+    <div id="chat-box" class="chat-box">
+        <div class="message ai">你好！我是连接了 Python 后端的网页。</div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between;">
+        <input type="text" id="user-input" placeholder="输入你的问题...">
+        <button onclick="sendMessage()">发送</button>
+    </div>
+
+    <script>
+        // --- 这里是前端的核心逻辑 (JavaScript) ---
+
+        async function sendMessage() {
+            const inputField = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const text = inputField.value;
+
+            if (!text) return;
+
+            // 1. 把用户说的话显示在界面上
+            chatBox.innerHTML += `<div class="message user">${text}</div>`;
+            inputField.value = ''; // 清空输入框
+
+            // 2. 使用 fetch API 发送请求给后端 (这就是前后端交互的关键！)
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    // 把数据包装成后端要求的 JSON 格式
+                    body: JSON.stringify({ text: text })
+                });
+
+                // 3. 等待后端处理，并拿到结果
+                const data = await response.json();
+
+                // 4. 把后端的回答显示在界面上
+                chatBox.innerHTML += `<div class="message ai">${data.reply}</div>`;
+
+                // 滚动到底部
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (error) {
+                console.error('Error:', error);
+                chatBox.innerHTML += `<div class="message ai" style="color:red">连接后端失败，请检查 server.py 是否运行。</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

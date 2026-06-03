@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel-X: 智能巡检机器人产品交互说明书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+
+        /* Chart Container Styling - MANDATORY Requirement */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width to prevent stretching */
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px; /* Base height */
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 380px; }
+        }
+
+        /* Interactive Elements */
+        .fsm-state {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fsm-state:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fsm-active {
+            ring-width: 2px;
+            ring-color: #3b82f6;
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .tab-btn {
+            position: relative;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2563eb;
+        }
+    </style>
+    <!-- Chosen Palette: Professional Blue & Slate (Trustworthy, Tech-focused) -->
+    <!-- Application Structure Plan:
+         Designed as a role-based dashboard.
+         - 'Executive View': Focuses on Part A (ROI, Business Value). Uses visual comparisons for metrics and charts for financials.
+         - 'Technical View': Focuses on Part B (PRD). Transforms the text-based FSM into an clickable interactive diagram and simulates User Stories with a stepper.
+         This split ensures both Investment Commitee members and Engineers find relevant info immediately without noise.
+    -->
+    <!-- Visualization & Content Choices:
+         1. ROI Bar Chart (Chart.js): Comparison of Cost vs Benefit to visualize the 8x return. Goal: Compare.
+         2. Benefit Donut Chart (Chart.js): Breakdown of where the money comes from (Labor vs SLA). Goal: Inform.
+         3. Interactive FSM Grid (HTML/JS): Replacing static state diagrams with clickable cards that reveal logic. Goal: Organize.
+         4. Gherkin Simulator (JS): A step-by-step player for User Stories to make requirements tangible. Goal: Engage.
+         5. Metric Cards: Highlighting the dramatic improvement from 90% to 0.1% leakage rate. Goal: Inform.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-1.5 rounded font-bold text-xl">S-X</div>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900 tracking-tight leading-none">Sentinel-X</h1>
+                        <span class="text-xs text-slate-500 font-mono">Draft v1.0 | Senior PM</span>
+                    </div>
+                </div>
+                <div class="flex space-x-6 items-center">
+                    <button onclick="switchView('business')" id="nav-business" class="tab-btn active text-sm font-medium text-slate-900 hover:text-blue-600 transition-colors py-5">
+                        商业决策 (ROI)
+                    </button>
+                    <button onclick="switchView('technical')" id="nav-technical" class="tab-btn text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors py-5">
+                        技术方案 (PRD)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Header Context -->
+        <div class="mb-8 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-3">数据中心智能巡检机器人</h2>
+            <p class="text-lg text-slate-600">
+                不仅仅是一个硬件产品，更是一套针对高风险环境的自动化运维解决方案。
+                <span class="block mt-1 text-sm text-slate-500">当前文档面向对象：投资委员会、研发总监、架构师</span>
+            </p>
+        </div>
+
+        <!-- VIEW 1: BUSINESS (ROI & Value) -->
+        <div id="view-business" class="space-y-10 animate-fade-in">
+
+            <!-- Section: Value Proposition -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-blue-600 rounded-full"></span>
+                        价值主张与核心痛点
+                    </h3>
+                </div>
+                <p class="text-slate-600 mb-6 max-w-4xl">
+                    目前数据中心依然依赖低频次的人工巡检，导致“漏检风险”极高。Sentinel-X 的核心价值在于将故障发现时间从“小时级”压缩至“分钟级”，从根本上降低 SLA 赔偿风险。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Metric Card 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-red-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">人工漏检率</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-slate-800">90%</span>
+                            <span class="text-sm text-slate-400 line-through">现状</span>
+                        </div>
+                        <div class="mt-2 flex items-center text-green-600 font-medium">
+                            <span class="text-xl">↓ 0.1%</span>
+                            <span class="text-xs ml-2 text-slate-500">目标值</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric Card 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-yellow-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">故障发现时间 (MTTD)</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-slate-800">4h+</span>
+                            <span class="text-sm text-slate-400 line-through">现状</span>
+                        </div>
+                        <div class="mt-2 flex items-center text-green-600 font-medium">
+                            <span class="text-xl">↓ 15min</span>
+                            <span class="text-xs ml-2 text-slate-500">目标值</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric Card 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-green-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">单客户年净收益</h4>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-bold text-slate-800">¥80w</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">高利润</span>
+                        </div>
+                        <div class="mt-2 flex items-center text-slate-600 font-medium">
+                            <span class="text-sm">回本周期仅 1.5 个月</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: ROI Analysis -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50/50">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-green-500 rounded-full"></span>
+                        投入产出比 (ROI) 费米估算
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">基于 2000 机柜规模的中型 IDC 数据模型估算。</p>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <!-- Chart Column -->
+                    <div class="w-full">
+                        <div class="chart-container">
+                            <canvas id="roiChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-slate-400 mt-2">图表 1: 首年总成本 vs 年度总收益对比</p>
+                    </div>
+
+                    <!-- 爬虫项目数据+程序_20260107 Breakdown Column -->
+                    <div class="space-y-6">
+                        <!-- Benefit Breakdown Chart -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h4 class="text-sm font-bold text-slate-700 mb-2 text-center">收益构成分析</h4>
+                            <div class="chart-container" style="height: 200px;">
+                                <canvas id="benefitChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Text Summary -->
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h4 class="text-sm font-bold text-blue-800 mb-2">决策建议: GO (P0 优先级)</h4>
+                            <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
+                                <li>硬件 BOM 成本控制在 <strong>4万/台</strong></li>
+                                <li>避免一次 P1 级事故即可挽回 <strong>50万</strong> 损失</li>
+                                <li><strong>1.5个月</strong> 即可覆盖所有硬件与研发摊销成本</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: TECHNICAL (PRD & FSM) -->
+        <div id="view-technical" class="hidden space-y-10 animate-fade-in">
+
+            <!-- Section: User Stories -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-purple-600 rounded-full"></span>
+                        核心场景模拟 (User Stories)
+                    </h3>
+                </div>
+                <p class="text-slate-600 mb-6">
+                    基于 Gherkin 语法定义的关键业务场景，确保研发、测试与产品理解一致。点击下方按钮模拟场景执行流程。
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Story 1 Controller -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                            <h4 class="font-bold text-slate-700">场景 A: 热点异常检测</h4>
+                            <button onclick="playScenario('thermal')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors">
+                                ▶ 运行模拟
+                            </button>
+                        </div>
+                        <div class="p-4 flex-grow bg-slate-900 text-green-400 font-mono text-xs leading-relaxed overflow-y-auto h-48" id="console-thermal">
+                            <span class="text-slate-500">// 点击运行查看 Gherkin 执行流...</span>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 Controller -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                            <h4 class="font-bold text-slate-700">场景 B: 路径障碍规避</h4>
+                            <button onclick="playScenario('obstacle')" class="text-xs bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded transition-colors">
+                                ▶ 运行模拟
+                            </button>
+                        </div>
+                        <div class="p-4 flex-grow bg-slate-900 text-yellow-400 font-mono text-xs leading-relaxed overflow-y-auto h-48" id="console-obstacle">
+                            <span class="text-slate-500">// 点击运行查看 Gherkin 执行流...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: FSM -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50/50">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-indigo-500 rounded-full"></span>
+                        有限状态机 (FSM) 逻辑
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">点击下方状态卡片，查看详细的流转规则与触发条件。</p>
+                </div>
+
+                <div class="p-6">
+                    <!-- FSM Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+                        <!-- State Nodes -->
+                        <div onclick="selectState('idle')" class="fsm-state cursor-pointer p-4 rounded-lg border border-slate-200 bg-white text-center group">
+                            <div class="text-2xl mb-2">🔌</div>
+                            <div class="font-bold text-slate-700 group-hover:text-blue-600">Idle</div>
+                            <div class="text-xs text-slate-400">待机/充电</div>
+                        </div>
+                        <div onclick="selectState('patrolling')" class="fsm-state cursor-pointer p-4 rounded-lg border border-blue-200 bg-blue-50 text-center group ring-2 ring-blue-500 ring-offset-2">
+                            <div class="text-2xl mb-2">🚁</div>
+                            <div class="font-bold text-blue-700">Patrolling</div>
+                            <div class="text-xs text-blue-400">自动巡航</div>
+                        </div>
+                        <div onclick="selectState('inspecting')" class="fsm-state cursor-pointer p-4 rounded-lg border border-slate-200 bg-white text-center group">
+                            <div class="text-2xl mb-2">🔍</div>
+                            <div class="font-bold text-slate-700 group-hover:text-purple-600">Inspecting</div>
+                            <div class="text-xs text-slate-400">定点检测</div>
+                        </div>
+                        <div onclick="selectState('avoidance')" class="fsm-state cursor-pointer p-4 rounded-lg border border-slate-200 bg-white text-center group">
+                            <div class="text-2xl mb-2">🚧</div>
+                            <div class="font-bold text-slate-700 group-hover:text-yellow-600">Avoidance</div>
+                            <div class="text-xs text-slate-400">避障模式</div>
+                        </div>
+                        <div onclick="selectState('return')" class="fsm-state cursor-pointer p-4 rounded-lg border border-slate-200 bg-white text-center group">
+                            <div class="text-2xl mb-2">🏠</div>
+                            <div class="font-bold text-slate-700 group-hover:text-indigo-600">Return</div>
+                            <div class="text-xs text-slate-400">返航中</div>
+                        </div>
+                        <div onclick="selectState('error')" class="fsm-state cursor-pointer p-4 rounded-lg border border-slate-200 bg-white text-center group">
+                            <div class="text-2xl mb-2">🔒</div>
+                            <div class="font-bold text-slate-700 group-hover:text-red-600">Error</div>
+                            <div class="text-xs text-slate-400">故障锁定</div>
+                        </div>
+                    </div>
+
+                    <!-- State Details Panel -->
+                    <div id="fsm-details" class="bg-slate-50 border border-slate-200 rounded-xl p-6 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white rounded-lg shadow-sm text-3xl" id="detail-icon">🚁</div>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900" id="detail-title">Patrolling (自动巡航)</h4>
+                                <p class="text-slate-600 text-sm mt-1 mb-3" id="detail-desc">
+                                    核心工作模式，依照预定路线移动，开启所有传感器（热成像、激光雷达）。
+                                </p>
+                                <div class="bg-white rounded-lg border border-slate-200 p-3">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">流转规则 (Transitions)</span>
+                                    <ul class="space-y-2 text-sm text-slate-700" id="detail-rules">
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                                            检测到低电量 (<15%) → <span class="font-mono text-indigo-600 bg-indigo-50 px-1 rounded">Return</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                                            检测到热点/读表需求 → <span class="font-mono text-purple-600 bg-purple-50 px-1 rounded">Inspecting</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                                            检测到障碍物 → <span class="font-mono text-yellow-600 bg-yellow-50 px-1 rounded">Avoidance</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Section: NFR & Not-To-Do -->
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="text-xl">🛡️</span> 非功能性需求 (NFR)
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 续航 > 4小时</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 越障高度 > 2cm (防静电地板)</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 支持无公网 WiFi 漫游</li>
+                        <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 本地数据 AES-256 加密</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-100 p-6 rounded-xl border border-slate-200 shadow-sm opacity-80">
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                        <span class="text-xl">🚫</span> 负面清单 (坚决不做)
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> 机械臂操作 (插拔网线)</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> 语音闲聊功能</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> 全时实时视频回传 (省带宽)</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-sm">
+            <p>&copy; 2025 Sentinel-X Project Team. All metrics are estimates based on standard IDC models.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 爬虫项目数据+程序_20260107 Definitions ---
+        const fsmData = {
+            'idle': {
+                icon: '🔌',
+                title: 'Idle (待机/充电)',
+                desc: '机器人位于充电桩，电量不满或正在等待中央控制台的任务指令。',
+                rules: [
+                    '收到任务指令 → Patrolling',
+                    '电量充满 → 保持 Idle'
+                ]
+            },
+            'patrolling': {
+                icon: '🚁',
+                title: 'Patrolling (自动巡航)',
+                desc: '核心工作模式，依照预定路线移动，开启所有传感器（热成像、激光雷达）。',
+                rules: [
+                    '检测到低电量 (<15%) → Return',
+                    '检测到热点/读表需求 → Inspecting',
+                    '检测到障碍物 → Avoidance',
+                    'WiFi 丢失 > 30s → Return (离线模式)'
+                ]
+            },
+            'inspecting': {
+                icon: '🔍',
+                title: 'Inspecting (定点检测)',
+                desc: '暂停移动，升降云台，进行高精度数据采集或二次确认。',
+                rules: [
+                    '采集完成 → Patrolling',
+                    '操作超时 → Error'
+                ]
+            },
+            'avoidance': {
+                icon: '🚧',
+                title: 'Avoidance (避障模式)',
+                desc: 'LiDAR 检测到路径阻挡，正在计算局部路径规划。',
+                rules: [
+                    '计算成功且空间足够 → Patrolling (执行绕行)',
+                    '空间不足 (<60cm) → 等待/上报阻塞'
+                ]
+            },
+            'return': {
+                icon: '🏠',
+                title: 'Return (返航中)',
+                desc: '任务完成或低电量触发，利用 SLAM 地图原路返回充电桩。',
+                rules: [
+                    '抵达充电桩 → Idle',
+                    '电量耗尽 (0%) → Error (严重故障)'
+                ]
+            },
+            'error': {
+                icon: '🔒',
+                title: 'Error (故障锁定)',
+                desc: '轮子卡死、传感器失效或电量完全耗尽。进入安全锁定状态，需人工物理干预。',
+                rules: [
+                    '人工重置/检修完成 → Idle'
+                ]
+            }
+        };
+
+        const scenarios = {
+            'thermal': [
+                { text: "> GIVEN: 机器人处于“自动巡航”模式，环境基准 24°C", color: "text-slate-400" },
+                { text: "> WHEN: 扫描 Rack-A04 ... 检测到 35°C 热点", color: "text-blue-400" },
+                { text: "> ACTION: 立即停止移动", color: "text-yellow-400" },
+                { text: "> ACTION: 等待 3秒 进行二次确认...", color: "text-yellow-400" },
+                { text: "> ACTION: 拍摄高清照片 + 热成像图", color: "text-yellow-400" },
+                { text: "> THEN: 发送 P1 级告警 (坐标+温度+图片)", color: "text-green-400" },
+                { text: "> THEN: 标记位置，恢复巡检", color: "text-green-400" },
+                { text: "> SCENARIO COMPLETE.", color: "text-slate-500" }
+            ],
+            'obstacle': [
+                { text: "> GIVEN: 沿规划路线行驶中...", color: "text-slate-400" },
+                { text: "> WHEN: LiDAR 检测前方 2米 有障碍物", color: "text-blue-400" },
+                { text: "> CHECK: 障碍物持续存在 > 2秒?", color: "text-blue-400" },
+                { text: "> ACTION: 减速至 0，触发黄色示警灯", color: "text-yellow-400" },
+                { text: "> ACTION: 计算局部绕行路径...", color: "text-yellow-400" },
+                { text: "> BRANCH: 空间检测 > 60cm", color: "text-purple-400" },
+                { text: "> THEN: 语音提示“正在借道”，执行绕行", color: "text-green-400" },
+                { text: "> SCENARIO COMPLETE.", color: "text-slate-500" }
+            ]
+        };
+
+        // --- Logic Functions ---
+
+        function switchView(view) {
+            // Hide all views
+            document.getElementById('view-business').classList.add('hidden');
+            document.getElementById('view-technical').classList.add('hidden');
+
+            // Remove active class from navs
+            document.getElementById('nav-business').classList.remove('active', 'text-slate-900');
+            document.getElementById('nav-business').classList.add('text-slate-500');
+            document.getElementById('nav-technical').classList.remove('active', 'text-slate-900');
+            document.getElementById('nav-technical').classList.add('text-slate-500');
+
+            // Show selected view
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            document.getElementById(`nav-${view}`).classList.add('active', 'text-slate-900');
+            document.getElementById(`nav-${view}`).classList.remove('text-slate-500');
+        }
+
+        function selectState(stateKey) {
+            // Update UI styling for grid
+            document.querySelectorAll('.fsm-state').forEach(el => {
+                el.classList.remove('ring-2', 'ring-blue-500', 'ring-offset-2', 'bg-blue-50');
+                el.classList.add('bg-white', 'border-slate-200');
+                // specific fix for keeping text colors correct (simplified)
+            });
+
+            // Highlight clicked
+            // Note: In a real app we'd target the specific element more robustly
+            // For this demo, we just update the details panel content
+            const data = fsmData[stateKey];
+
+            const detailPanel = document.getElementById('fsm-details');
+            detailPanel.classList.add('opacity-50'); // fade out briefly
+
+            setTimeout(() => {
+                document.getElementById('detail-icon').innerText = data.icon;
+                document.getElementById('detail-title').innerText = data.title;
+                document.getElementById('detail-desc').innerText = data.desc;
+
+                const rulesHtml = data.rules.map(rule => {
+                    const parts = rule.split('→');
+                    return `<li class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                        ${parts[0]} → <span class="font-mono text-slate-700 bg-slate-100 px-1 rounded font-bold">${parts[1] || ''}</span>
+                    </li>`;
+                }).join('');
+                document.getElementById('detail-rules').innerHTML = rulesHtml;
+
+                detailPanel.classList.remove('opacity-50');
+            }, 150);
+        }
+
+        async function playScenario(type) {
+            const container = document.getElementById(`console-${type}`);
+            container.innerHTML = ''; // clear
+            const steps = scenarios[type];
+
+            for (let step of steps) {
+                const p = document.createElement('div');
+                p.className = `${step.color} mb-1 opacity-0 transition-opacity duration-500`;
+                p.innerText = step.text;
+                container.appendChild(p);
+
+                // Trigger reflow
+                void p.offsetWidth;
+                p.classList.remove('opacity-0');
+
+                // Auto scroll
+                container.scrollTop = container.scrollHeight;
+
+                // Delay
+                await new Promise(r => setTimeout(r, 800));
+            }
+        }
+
+        // --- Initialization ---
+
+        window.onload = function() {
+            // Initialize ROI Chart
+            const ctxROI = document.getElementById('roiChart').getContext('2d');
+            new Chart(ctxROI, {
+                type: 'bar',
+                data: {
+                    labels: ['首年总成本', '年度总收益'],
+                    datasets: [{
+                        label: '金额 (RMB)',
+                        data: [100000, 800000],
+                        backgroundColor: ['#ef4444', '#22c55e'],
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `¥ ${ctx.raw.toLocaleString()}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { borderDash: [2, 4], color: '#e2e8f0' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Initialize Benefit Chart
+            const ctxBenefit = document.getElementById('benefitChart').getContext('2d');
+            new Chart(ctxBenefit, {
+                type: 'doughnut',
+                data: {
+                    labels: ['人力替代 (37.5%)', 'SLA 止损 (62.5%)'],
+                    datasets: [{
+                        data: [300000, 500000],
+                        backgroundColor: ['#3b82f6', '#10b981'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12 } }
+                    },
+                    cutout: '70%'
+                }
+            });
+        };
+
+    </script>
+</body>
+</html>
